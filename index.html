@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Project RoyalBlood 전투 도감</title><style>
+:root { --bg:#12100f; --panel:#1b1817; --line:#352e2b; --text:#ece5dd; --muted:#a3968b; --accent:#e0705f; --tag:#2a2320; --pick:#42231f; }
+@media (prefers-color-scheme: light) {
+  :root { --bg:#f7f4f0; --panel:#ffffff; --line:#e0d8cf; --text:#2a2320; --muted:#74675c; --accent:#a5301f; --tag:#f0e9e1; --pick:#f7dfd9; }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:14px/1.55 -apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif; }
+aside { position:fixed; top:0; left:0; bottom:0; width:250px; overflow-y:auto; background:var(--panel); border-right:1px solid var(--line); padding:14px 12px 30px; }
+aside h1 { margin:0 0 2px; font-size:16px; }
+.stamp { color:var(--muted); font-size:11.5px; }
+nav h2 { margin:16px 0 4px; font-size:12px; color:var(--muted); font-weight:600; }
+nav ul { list-style:none; margin:0; padding:0; }
+nav a { display:block; padding:5px 9px; border-radius:6px; color:var(--text); text-decoration:none; }
+nav a:hover { background:var(--tag); }
+nav a.selected { background:var(--pick); color:var(--accent); font-weight:600; }
+main { margin-left:250px; padding:18px 26px 60px; max-width:1010px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:14px; }
+.card h3 { margin:0; font-size:19px; }
+.card .sub { color:var(--muted); font-size:12.5px; margin-bottom:6px; overflow-wrap:anywhere; }
+.card h4 { margin:16px 0 4px; font-size:13px; color:var(--accent); }
+.card p { margin:4px 0; }
+.card img { display:block; width:100%; max-width:760px; border-radius:8px; margin:8px 0 4px; }
+.scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th, td { text-align:left; padding:4px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:600; }
+td.value { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+td small { display:block; color:var(--muted); }
+.hidden { display:none; }
+@media (max-width: 760px) {
+  aside { position:static; width:auto; border-right:none; border-bottom:1px solid var(--line); padding-bottom:12px; }
+  nav h2 { margin:10px 0 2px; }
+  nav li { display:inline-block; }
+  main { padding:14px 12px 50px; margin-left:0; }
+}
+</style></head>
+<body>
+<aside><h1>Project RoyalBlood 전투 도감</h1><div class="stamp">내보낸 시각 2026-12-03 17:57</div><nav>
+<h2>개요</h2><ul><li><a href="#overview">한눈에 보기</a></li></ul>
+<h2>공격</h2><ul><li><a href="#light-1">약공격 1타</a></li><li><a href="#light-2">약공격 2타</a></li><li><a href="#light-3">약공격 3타</a></li><li><a href="#heavy">강공격</a></li></ul>
+<h2>생존기와 반응</h2><ul><li><a href="#dodge">디딤 회피</a></li><li><a href="#stamina">스태미나</a></li><li><a href="#response">입력 반응</a></li><li><a href="#feedback">히트스톱</a></li></ul>
+<h2>이동과 카메라</h2><ul><li><a href="#movement">이동</a></li><li><a href="#camera">쿼터뷰 카메라</a></li></ul>
+</nav></aside>
+<main>
+<article class="card" id="overview"><h3>한눈에 보기</h3><div class="sub">회색 박스 프로토타입의 현재 수치. 확정된 값이 아니다.</div><img loading="lazy" src="images/swing_light.jpg" alt="허수아비 둘을 베는 약공격"><h4>공격 비교 (시간은 초)</h4><div class="scroll"><table><tr><th>공격</th><th>준비</th><th>판정</th><th>후딜</th><th>피해</th><th>스태미나</th></tr><tr><td>약공격 1타</td><td>0.22</td><td>0.1</td><td>0.34</td><td>20</td><td>18</td></tr><tr><td>약공격 2타</td><td>0.18</td><td>0.1</td><td>0.36</td><td>20</td><td>18</td></tr><tr><td>약공격 3타</td><td>0.3</td><td>0.12</td><td>0.5</td><td>32</td><td>22</td></tr><tr><td>강공격</td><td>0.52</td><td>0.12</td><td>0.62</td><td>55</td><td>34</td></tr></table></div><h4>조작</h4><div class="scroll"><table><tr><th>동작</th><th>키보드·마우스</th><th>패드</th></tr><tr><td>이동</td><td>WASD</td><td>왼쪽 스틱</td></tr><tr><td>달리기</td><td>Shift 누르기</td><td>B 누르고 있기</td></tr><tr><td>약공격</td><td>좌클릭 (커서 방향)</td><td>X (스틱 방향)</td></tr><tr><td>강공격</td><td>R (커서 방향)</td><td>Y (스틱 방향)</td></tr><tr><td>회피</td><td>Space</td><td>B 짧게</td></tr></table></div></article>
+<article class="card" id="light-1"><h3>약공격 1타</h3><div class="sub">Assets/Settings/Gameplay/Combat/PlayerCombatSettings.asset</div><img loading="lazy" src="images/swing_light.jpg" alt="약공격"><h4>설정값</h4><table><tr><td>준비 (초)<small>이 시간 뒤에 판정이 시작된다.</small></td><td class="value">0.22</td></tr>
+<tr><td>판정 (초)<small>맞을 수 있는 시간.</small></td><td class="value">0.1</td></tr>
+<tr><td>후딜 (초)<small>공격이 끝나고 굳는 시간.</small></td><td class="value">0.34</td></tr>
+<tr><td>스태미나 소모</td><td class="value">18</td></tr>
+<tr><td>피해</td><td class="value">20</td></tr>
+<tr><td>사거리 (m)</td><td class="value">1.9</td></tr>
+<tr><td>좌우 각도 (도)<small>정면에서 한쪽으로 벌어진 각도.</small></td><td class="value">70</td></tr>
+<tr><td>전진 (m)</td><td class="value">0.55</td></tr>
+</table><h4>계산값</h4><table><tr><td>전체 시간 (초)</td><td class="value">0.66</td></tr>
+<tr><td>다음 행동까지 (초)<small>후딜 취소 시점 기준. 히트스톱은 더하지 않았다.</small></td><td class="value">0.473</td></tr>
+<tr><td>스태미나 1당 피해</td><td class="value">1.111</td></tr>
+<tr><td>히트스톱 (초)</td><td class="value">0.05</td></tr>
+</table></article>
+<article class="card" id="light-2"><h3>약공격 2타</h3><div class="sub">Assets/Settings/Gameplay/Combat/PlayerCombatSettings.asset</div><h4>설정값</h4><table><tr><td>준비 (초)<small>이 시간 뒤에 판정이 시작된다.</small></td><td class="value">0.18</td></tr>
+<tr><td>판정 (초)<small>맞을 수 있는 시간.</small></td><td class="value">0.1</td></tr>
+<tr><td>후딜 (초)<small>공격이 끝나고 굳는 시간.</small></td><td class="value">0.36</td></tr>
+<tr><td>스태미나 소모</td><td class="value">18</td></tr>
+<tr><td>피해</td><td class="value">20</td></tr>
+<tr><td>사거리 (m)</td><td class="value">1.9</td></tr>
+<tr><td>좌우 각도 (도)<small>정면에서 한쪽으로 벌어진 각도.</small></td><td class="value">70</td></tr>
+<tr><td>전진 (m)</td><td class="value">0.55</td></tr>
+</table><h4>계산값</h4><table><tr><td>전체 시간 (초)</td><td class="value">0.64</td></tr>
+<tr><td>다음 행동까지 (초)<small>후딜 취소 시점 기준. 히트스톱은 더하지 않았다.</small></td><td class="value">0.442</td></tr>
+<tr><td>스태미나 1당 피해</td><td class="value">1.111</td></tr>
+<tr><td>히트스톱 (초)</td><td class="value">0.05</td></tr>
+</table></article>
+<article class="card" id="light-3"><h3>약공격 3타</h3><div class="sub">Assets/Settings/Gameplay/Combat/PlayerCombatSettings.asset</div><h4>설정값</h4><table><tr><td>준비 (초)<small>이 시간 뒤에 판정이 시작된다.</small></td><td class="value">0.3</td></tr>
+<tr><td>판정 (초)<small>맞을 수 있는 시간.</small></td><td class="value">0.12</td></tr>
+<tr><td>후딜 (초)<small>공격이 끝나고 굳는 시간.</small></td><td class="value">0.5</td></tr>
+<tr><td>스태미나 소모</td><td class="value">22</td></tr>
+<tr><td>피해</td><td class="value">32</td></tr>
+<tr><td>사거리 (m)</td><td class="value">2.1</td></tr>
+<tr><td>좌우 각도 (도)<small>정면에서 한쪽으로 벌어진 각도.</small></td><td class="value">55</td></tr>
+<tr><td>전진 (m)</td><td class="value">0.9</td></tr>
+</table><h4>계산값</h4><table><tr><td>전체 시간 (초)</td><td class="value">0.92</td></tr>
+<tr><td>다음 행동까지 (초)<small>후딜 취소 시점 기준. 히트스톱은 더하지 않았다.</small></td><td class="value">0.645</td></tr>
+<tr><td>스태미나 1당 피해</td><td class="value">1.455</td></tr>
+<tr><td>히트스톱 (초)</td><td class="value">0.077</td></tr>
+</table></article>
+<article class="card" id="heavy"><h3>강공격</h3><div class="sub">Assets/Settings/Gameplay/Combat/PlayerCombatSettings.asset</div><img loading="lazy" src="images/swing_heavy.jpg" alt="강공격 준비 동작"><h4>설정값</h4><table><tr><td>준비 (초)<small>이 시간 뒤에 판정이 시작된다.</small></td><td class="value">0.52</td></tr>
+<tr><td>판정 (초)<small>맞을 수 있는 시간.</small></td><td class="value">0.12</td></tr>
+<tr><td>후딜 (초)<small>공격이 끝나고 굳는 시간.</small></td><td class="value">0.62</td></tr>
+<tr><td>스태미나 소모</td><td class="value">34</td></tr>
+<tr><td>피해</td><td class="value">55</td></tr>
+<tr><td>사거리 (m)</td><td class="value">2.2</td></tr>
+<tr><td>좌우 각도 (도)<small>정면에서 한쪽으로 벌어진 각도.</small></td><td class="value">40</td></tr>
+<tr><td>전진 (m)</td><td class="value">1.1</td></tr>
+</table><h4>계산값</h4><table><tr><td>전체 시간 (초)</td><td class="value">1.26</td></tr>
+<tr><td>다음 행동까지 (초)<small>후딜 취소 시점 기준. 히트스톱은 더하지 않았다.</small></td><td class="value">0.919</td></tr>
+<tr><td>스태미나 1당 피해</td><td class="value">1.618</td></tr>
+<tr><td>히트스톱 (초)</td><td class="value">0.13</td></tr>
+</table></article>
+<article class="card" id="dodge"><h3>디딤 회피</h3><div class="sub">Assets/Settings/Gameplay/Combat/PlayerCombatSettings.asset</div><img loading="lazy" src="images/dodge.jpg" alt="무적 시간에 파랗게 보이는 회피"><table><tr><td>이동 시간 (초)</td><td class="value">0.38</td></tr>
+<tr><td>이동 거리 (m)</td><td class="value">2.6</td></tr>
+<tr><td>후딜 (초)</td><td class="value">0.1</td></tr>
+<tr><td>무적 시작 (초)</td><td class="value">0.03</td></tr>
+<tr><td>무적 끝 (초)</td><td class="value">0.25</td></tr>
+<tr><td>스태미나 소모</td><td class="value">22</td></tr>
+</table><h4>계산값</h4><table><tr><td>무적 시간 (초)</td><td class="value">0.22</td></tr>
+</table></article>
+<article class="card" id="stamina"><h3>스태미나</h3><div class="sub">Assets/Settings/Gameplay/Combat/PlayerCombatSettings.asset</div><p>조금이라도 남아 있으면 한 번 더 행동할 수 있다.</p><table><tr><td>최대 스태미나</td><td class="value">100</td></tr>
+<tr><td>회복 (초당)</td><td class="value">45</td></tr>
+<tr><td>회복 대기 (초)<small>마지막 소모 뒤 회복이 시작될 때까지.</small></td><td class="value">0.6</td></tr>
+</table><h4>계산값</h4><table><tr><td>0에서 가득 찰 때까지 (초)</td><td class="value">2.822</td></tr>
+</table></article>
+<article class="card" id="response"><h3>입력 반응</h3><div class="sub">Assets/Settings/Gameplay/Combat/PlayerCombatSettings.asset</div><table><tr><td>입력 기억 (초)<small>일찍 누른 입력을 기억하는 시간.</small></td><td class="value">0.35</td></tr>
+<tr><td>후딜 취소 시점 (비율)<small>후딜이 이만큼 지나면 다음 행동으로 이어진다.</small></td><td class="value">0.45</td></tr>
+<tr><td>행동 중 회전 (도/초)</td><td class="value">1440</td></tr>
+</table></article>
+<article class="card" id="feedback"><h3>히트스톱</h3><div class="sub">Assets/Settings/Gameplay/Combat/HitFeedbackSettings.asset</div><table><tr><td>약함~강함 기준 피해</td><td class="value">20 ~ 55</td></tr>
+<tr><td>멈춤 시간 (초)<small>약한 타격~강한 타격.</small></td><td class="value">0.05 ~ 0.13</td></tr>
+<tr><td>멈춤 중 게임 속도</td><td class="value">0.03</td></tr>
+</table></article>
+<article class="card" id="movement"><h3>이동</h3><div class="sub">Assets/Settings/Gameplay/Player/PlayerMovementSettings.asset</div><img loading="lazy" src="images/stairs.jpg" alt="계단과 경사 테스트 지형"><table><tr><td>걷기 (m/s)</td><td class="value">2.6</td></tr>
+<tr><td>달리기 (m/s)</td><td class="value">5.2</td></tr>
+<tr><td>가속 (m/s²)</td><td class="value">28</td></tr>
+<tr><td>감속 (m/s²)</td><td class="value">36</td></tr>
+<tr><td>회전 (도/초)</td><td class="value">720</td></tr>
+<tr><td>중력 (m/s²)</td><td class="value">25</td></tr>
+<tr><td>바닥 밀착 (m/s)<small>경사와 계단을 따라 내려가게 한다.</small></td><td class="value">5</td></tr>
+<tr><td>최대 낙하 (m/s)</td><td class="value">30</td></tr>
+</table></article>
+<article class="card" id="camera"><h3>쿼터뷰 카메라</h3><div class="sub">Assets/Settings/Gameplay/Camera/QuarterViewCameraSettings.asset</div><img loading="lazy" src="images/house.jpg" alt="골목과 처마 테스트 지형"><table><tr><td>내려보는 각도 (도)</td><td class="value">48</td></tr>
+<tr><td>수평 각도 (도)</td><td class="value">45</td></tr>
+<tr><td>거리 (m)</td><td class="value">16</td></tr>
+<tr><td>화각 (도)</td><td class="value">32</td></tr>
+<tr><td>따라오는 지연 (초)</td><td class="value">0.25</td></tr>
+</table></article>
+</main>
+<script>
+const links = [...document.querySelectorAll('nav a')];
+const cards = [...document.querySelectorAll('.card')];
+function show() {
+  const card = document.getElementById(decodeURIComponent(location.hash.slice(1))) || cards[0];
+  cards.forEach(c => c.classList.toggle('hidden', c !== card));
+  links.forEach(a => a.classList.toggle('selected', a.hash === '#' + card.id));
+}
+window.addEventListener('hashchange', show);
+show();
+</script>
+</body></html>
